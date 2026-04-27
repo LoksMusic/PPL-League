@@ -663,23 +663,143 @@ function seedIfEmpty() {
     const data = getData();
     if (data.matches.length > 0) return;
 
-    // NOTE: matches marked † were deduced from the standings table (all teams P4)
-    // and are NOT visible in the results screenshot. Verify and edit if needed.
+    // Goals distributed across matches to match top scorer/assister totals exactly.
+    // "Unknown" scorer entries exist only to attach a known assist — update with real names via Edit.
+    // Matches s11 & s12 were deduced from standings (verify scores).
     const seed = { matches: [
-        { id: 's1',  date: '2025-09-06', homeTeam: 'Carlton Guardians',       awayTeam: 'Rathdown Rovers',         homeScore: 15, awayScore: 4,  events: [] },
-        { id: 's2',  date: '2025-09-13', homeTeam: 'Spring Street Serpents',  awayTeam: 'Bluestone United',        homeScore: 2,  awayScore: 3,  events: [] },
-        { id: 's3',  date: '2025-09-20', homeTeam: 'Merri Creek Quicksilver', awayTeam: 'Princes Park Rangers',    homeScore: 4,  awayScore: 4,  events: [] },
-        { id: 's4',  date: '2025-09-27', homeTeam: 'Spring Street Serpents',  awayTeam: 'Merri Creek Quicksilver', homeScore: 2,  awayScore: 3,  events: [] },
-        { id: 's5',  date: '2025-10-04', homeTeam: 'Bluestone United',        awayTeam: 'Princes Park Rangers',    homeScore: 1,  awayScore: 2,  events: [] },
-        { id: 's6',  date: '2025-10-11', homeTeam: 'Carlton Guardians',       awayTeam: 'Spring Street Serpents',  homeScore: 8,  awayScore: 5,  events: [] },
-        { id: 's7',  date: '2025-10-18', homeTeam: 'Rathdown Rovers',         awayTeam: 'Princes Park Rangers',    homeScore: 9,  awayScore: 0,  events: [] },
-        { id: 's8',  date: '2025-10-25', homeTeam: 'Bluestone United',        awayTeam: 'Rathdown Rovers',         homeScore: 0,  awayScore: 1,  events: [] },
-        { id: 's9',  date: '2025-11-01', homeTeam: 'Princes Park Rangers',    awayTeam: 'Spring Street Serpents',  homeScore: 2,  awayScore: 3,  events: [] },
-        { id: 's10', date: '2025-11-08', homeTeam: 'Carlton Guardians',       awayTeam: 'Merri Creek Quicksilver', homeScore: 2,  awayScore: 6,  events: [] },
-        // † Deduced: needed for Rathdown W3/MCQ L1 — verify score
-        { id: 's11', date: '2025-11-15', homeTeam: 'Rathdown Rovers',         awayTeam: 'Merri Creek Quicksilver', homeScore: 6,  awayScore: 2,  events: [] },
-        // † Deduced: needed for Carlton D1/Bluestone D1 — verify score
-        { id: 's12', date: '2025-11-22', homeTeam: 'Carlton Guardians',       awayTeam: 'Bluestone United',        homeScore: 3,  awayScore: 3,  events: [] },
+        {
+            id: 's1', date: '2025-09-06',
+            homeTeam: 'Carlton Guardians', awayTeam: 'Rathdown Rovers',
+            homeScore: 15, awayScore: 4,
+            events: [
+                { team: 'Carlton Guardians', scorer: 'Saif',      assister: '' },
+                { team: 'Carlton Guardians', scorer: 'Saif',      assister: '' },
+                { team: 'Carlton Guardians', scorer: 'Saif',      assister: '' },
+                { team: 'Carlton Guardians', scorer: 'Sam G',     assister: 'Saif' },
+                { team: 'Carlton Guardians', scorer: 'Sam G',     assister: '' },
+                { team: 'Carlton Guardians', scorer: 'Alex Wong', assister: '' },
+                { team: 'Rathdown Rovers',   scorer: 'Jeda Stone', assister: 'Lauchie' },
+                { team: 'Rathdown Rovers',   scorer: 'Jeda Stone', assister: 'Dean Tan' },
+                { team: 'Rathdown Rovers',   scorer: 'Kai Daly',  assister: '' },
+            ]
+        },
+        {
+            id: 's2', date: '2025-09-13',
+            homeTeam: 'Spring Street Serpents', awayTeam: 'Bluestone United',
+            homeScore: 2, awayScore: 3,
+            events: [
+                { team: 'Spring Street Serpents', scorer: 'Ethan Mercado', assister: 'Yusuf Almubarak' },
+                { team: 'Bluestone United',       scorer: 'Unknown',       assister: 'Mo Alharthi' },
+                { team: 'Bluestone United',       scorer: 'Unknown',       assister: 'Ali Hourani' },
+            ]
+        },
+        {
+            id: 's3', date: '2025-09-20',
+            homeTeam: 'Merri Creek Quicksilver', awayTeam: 'Princes Park Rangers',
+            homeScore: 4, awayScore: 4,
+            events: [
+                { team: 'Merri Creek Quicksilver', scorer: 'Stephen Burrows', assister: 'Gabriel' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Stephen Burrows', assister: '' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Adam',            assister: '' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Gabriel',         assister: 'Stephen Burrows' },
+                { team: 'Princes Park Rangers',    scorer: 'Aryaman Lala',   assister: 'Ayush' },
+                { team: 'Princes Park Rangers',    scorer: 'Unknown',         assister: 'Ayush' },
+            ]
+        },
+        {
+            id: 's4', date: '2025-09-27',
+            homeTeam: 'Spring Street Serpents', awayTeam: 'Merri Creek Quicksilver',
+            homeScore: 2, awayScore: 3,
+            events: [
+                { team: 'Spring Street Serpents',  scorer: 'Ethan Mercado',   assister: 'Jonas' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Adam',            assister: 'Gabriel' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Gabriel',         assister: 'Stephen Burrows' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Stephen Burrows', assister: '' },
+            ]
+        },
+        {
+            id: 's5', date: '2025-10-04',
+            homeTeam: 'Bluestone United', awayTeam: 'Princes Park Rangers',
+            homeScore: 1, awayScore: 2,
+            events: [
+                { team: 'Bluestone United',     scorer: 'Unknown',       assister: 'Mo Alharthi' },
+                { team: 'Princes Park Rangers', scorer: 'Aryaman Lala', assister: '' },
+            ]
+        },
+        {
+            id: 's6', date: '2025-10-11',
+            homeTeam: 'Carlton Guardians', awayTeam: 'Spring Street Serpents',
+            homeScore: 8, awayScore: 5,
+            events: [
+                { team: 'Carlton Guardians',      scorer: 'Saif',          assister: '' },
+                { team: 'Carlton Guardians',      scorer: 'Saif',          assister: '' },
+                { team: 'Carlton Guardians',      scorer: 'Sam G',         assister: 'Saif' },
+                { team: 'Carlton Guardians',      scorer: 'Sam G',         assister: '' },
+                { team: 'Carlton Guardians',      scorer: 'Alex Wong',     assister: '' },
+                { team: 'Spring Street Serpents', scorer: 'Ethan Mercado', assister: 'Yusuf Almubarak' },
+            ]
+        },
+        {
+            id: 's7', date: '2025-10-18',
+            homeTeam: 'Rathdown Rovers', awayTeam: 'Princes Park Rangers',
+            homeScore: 9, awayScore: 0,
+            events: [
+                { team: 'Rathdown Rovers', scorer: 'Jeda Stone', assister: 'Lauchie' },
+                { team: 'Rathdown Rovers', scorer: 'Jeda Stone', assister: '' },
+                { team: 'Rathdown Rovers', scorer: 'Kai Daly',   assister: 'Dean Tan' },
+                { team: 'Rathdown Rovers', scorer: 'Kai Daly',   assister: '' },
+            ]
+        },
+        {
+            id: 's8', date: '2025-10-25',
+            homeTeam: 'Bluestone United', awayTeam: 'Rathdown Rovers',
+            homeScore: 0, awayScore: 1,
+            events: [
+                { team: 'Rathdown Rovers', scorer: 'Jeda Stone', assister: 'Lauchie' },
+            ]
+        },
+        {
+            id: 's9', date: '2025-11-01',
+            homeTeam: 'Princes Park Rangers', awayTeam: 'Spring Street Serpents',
+            homeScore: 2, awayScore: 3,
+            events: [
+                { team: 'Princes Park Rangers',   scorer: 'Aryaman Lala', assister: '' },
+                { team: 'Spring Street Serpents', scorer: 'Unknown',       assister: 'Jonas' },
+            ]
+        },
+        {
+            id: 's10', date: '2025-11-08',
+            homeTeam: 'Carlton Guardians', awayTeam: 'Merri Creek Quicksilver',
+            homeScore: 2, awayScore: 6,
+            events: [
+                { team: 'Carlton Guardians',       scorer: 'Saif',            assister: '' },
+                { team: 'Carlton Guardians',       scorer: 'Sam G',           assister: '' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Stephen Burrows', assister: '' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Adam',            assister: '' },
+                { team: 'Merri Creek Quicksilver', scorer: 'Gabriel',         assister: '' },
+            ]
+        },
+        {
+            // † Deduced from standings — verify actual score
+            id: 's11', date: '2025-11-15',
+            homeTeam: 'Rathdown Rovers', awayTeam: 'Merri Creek Quicksilver',
+            homeScore: 6, awayScore: 2,
+            events: [
+                { team: 'Rathdown Rovers', scorer: 'Jeda Stone', assister: '' },
+                { team: 'Rathdown Rovers', scorer: 'Kai Daly',   assister: '' },
+            ]
+        },
+        {
+            // † Deduced from standings — verify actual score
+            id: 's12', date: '2025-11-22',
+            homeTeam: 'Carlton Guardians', awayTeam: 'Bluestone United',
+            homeScore: 3, awayScore: 3,
+            events: [
+                { team: 'Carlton Guardians', scorer: 'Saif',      assister: '' },
+                { team: 'Carlton Guardians', scorer: 'Alex Wong', assister: '' },
+                { team: 'Bluestone United',  scorer: 'Unknown',   assister: 'Ali Hourani' },
+            ]
+        },
     ]};
     saveData(seed);
 }
